@@ -1,0 +1,1 @@
+AI was used to render qmd file to html file, adjusting slides format. adding bibliography, and modifying text for plain language summary. The output was verified to make sure information was accurate.

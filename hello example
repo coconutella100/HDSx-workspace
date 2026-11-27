@@ -1,0 +1,105 @@
+---
+title: "COVID-19 Cases by Health Authority"
+format: html
+---
+
+This chart compares the number of reported COVID-19 cases across B.C.'s five
+regional Health Authorities. Use the **Year** menu to select 2021, 2022, or 2023.
+The counts are numbers of case records, not population-adjusted rates.
+
+```{r}
+#| echo: false
+#| message: false
+#| warning: false
+
+library(tidyverse)
+library(plotly)
+
+data_path <- "data/BCCDC_COVID19_Dashboard_Case_Details.csv"
+if (!file.exists(data_path)) {
+  stop("Could not find the BCCDC COVID-19 case details CSV at ", data_path)
+}
+
+health_authorities <- c(
+  "Fraser Health",
+  "Interior Health",
+  "Island Health",
+  "Northern Health",
+  "Vancouver Coastal Health"
+)
+
+case_counts <- read_csv(data_path, show_col_types = FALSE) |>
+  transmute(
+    Year = as.integer(format(as.Date(Reported_Date), "%Y")),
+    Health_Authority = recode(
+      HA,
+      "Fraser" = "Fraser Health",
+      "Interior" = "Interior Health",
+      "Northern" = "Northern Health",
+      "Vancouver Coastal" = "Vancouver Coastal Health",
+      "Vancouver Island" = "Island Health",
+      .default = NA_character_
+    )
+  ) |>
+  filter(Year %in% 2021:2023, Health_Authority %in% health_authorities) |>
+  count(Year, Health_Authority, name = "Cases") |>
+  complete(
+    Year = 2021:2023,
+    Health_Authority = health_authorities,
+    fill = list(Cases = 0)
+  ) |>
+  arrange(Health_Authority)
+
+years <- sort(unique(case_counts$Year))
+year_buttons <- lapply(seq_along(years), function(i) {
+  year <- years[[i]]
+  list(
+    label = as.character(year),
+    method = "update",
+    args = list(
+      list(visible = seq_along(years) == i),
+      list(title = list(text = paste("Reported COVID-19 cases by Health Authority:", year)))
+    )
+  )
+})
+
+chart <- plot_ly()
+for (i in seq_along(years)) {
+  year_data <- filter(case_counts, Year == years[[i]])
+  chart <- chart |>
+    add_trace(
+      data = year_data,
+      x = ~Health_Authority,
+      y = ~Cases,
+      type = "bar",
+      name = as.character(years[[i]]),
+      visible = i == 1,
+      text = ~scales::comma(Cases),
+      textposition = "outside",
+      hovertemplate = "%{x}<br>Cases: %{y:,}<extra></extra>"
+    )
+}
+
+chart |>
+  layout(
+    title = list(text = paste("Reported COVID-19 cases by Health Authority:", years[[1]])),
+    xaxis = list(title = NULL, tickangle = -25),
+    yaxis = list(title = "Reported cases", rangemode = "tozero"),
+    showlegend = FALSE,
+    margin = list(b = 130, t = 100),
+    updatemenus = list(list(
+      type = "dropdown",
+      direction = "down",
+      x = 0,
+      y = 1.18,
+      xanchor = "left",
+      yanchor = "top",
+      buttons = year_buttons
+    ))
+  )
+```
+
+The CSV's `Vancouver Island` label is shown as **Island Health** to match the
+Health Authority name used in the project question. The 2023 values cover only
+the dates available in this data file and should not be compared with full-year
+totals as if they were complete.

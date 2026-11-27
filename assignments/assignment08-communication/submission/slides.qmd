@@ -1,34 +1,36 @@
-title: ""
-author: " "
+---
+title: "Obesity Trends Among Low-Income U.S. Adults"
+author: "Susan K"
 format:
   revealjs:
-    slide-number: true
+    slide-number: "c/t"
     embed-resources: true
 bibliography: ../../../references.bib
 ---
 
-## Question And Audience
+## Question and Audience
 
-**Audience:** Name the group that needs this result.
+**Audience:** Community health workers implementing a nutrition project.
 
-**Question:** State one focused question.
+**Question:** What are the trends in obesity rates for low-income adults in the United States over the past decade?
 
-**Why it matters:** Explain the practical decision or conversation this result supports.
+**Why it matters:** Understanding these trends can inform targeted interventions and policy decisions to address health disparities in this vulnerable population.
 
 ## Evidence
 
-Insert one figure or table from prior work.
-![](../../assignment07-dashboard/submission/dashboard-preview.png)
+::: {.evidence-layout}
+![Evidence showing low-income adult obesity trends over the past decade](../../assignment07-dashboard/submission/dashboard-preview.png){style="width: 50%;"}
 
-State the finding in one sentence.
+::: {.evidence-caption style="font-size: 0.75em;"}
+From this data, we can see that obesity rates among low-income adults in the United States have been relatively increasing over the past decade, with BMI values being generally higher in this demographic.
 
-Source note: CDC/NCHS NHANES public-use data are the source for the NHANES classroom example [@cdc-nhanes].
+**Source note:** CDC/NCHS NHANES public-use data are the source for the NHANES classroom example [@cdc-nhanes].
+:::
+:::
 
-## Limitation And Next Step
+## Limitation and Next Step
 
-**Limitation:** State what the evidence cannot prove.
-
-**Next step:** Name one action, discussion, or analysis that should follow.
-
-**AI-use note:** State whether AI helped draft or revise the slide wording and what you checked.
+**Limitation:** Other population groups are not represented, and their obesity trends may differ.<br>
+**Next step:** Include more demographics to assess obesity trends across the broader U.S. population.<br>
+**AI-use note:** AI helped insert the evidence image and render the slides; I checked the formatting and accuracy.
 

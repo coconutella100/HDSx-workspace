@@ -1,16 +1,16 @@
 ---
 title: "Three-Slide KT Story"
-author: "Student Name"
+author: "Susan Name"
 format:
   revealjs:
     slide-number: true
     embed-resources: true
-bibliography: ../../../references.bib
+bibliography: ../../references.bib
 ---
 
 ## Question And Audience
 
-**Audience:** Name the group that needs this result.
+**Audience:** Health researchers studying a nutrition project .
 
 **Question:** State one focused question.
 
@@ -19,7 +19,8 @@ bibliography: ../../../references.bib
 ## Evidence
 
 Insert one figure or table from prior work.
-![](../../assignment07-dashboard/submission/dashboard-preview.png)
+![](../assignment07-dashboard/submission/dashboard-preview.png)
+
 
 State the finding in one sentence.
 
